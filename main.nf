@@ -45,6 +45,7 @@ include { MIKADO_CONF               } from "./modules/mikado2.nf"
 include { DIAMOND                   } from './modules/diamond.nf'
 include { THE_GRANDMASTER           } from './modules/mikado2.nf'
 include { TRANSDECODER_ORF          } from './modules/transdecoder.nf'
+include { ORF_CLASH                 } from './modules/parse_input.nf'
 include { GFFREAD_MIKADO            } from './modules/gffread.nf'
 include { GFFREAD_ENTAP             } from './modules/gffread.nf'
 include { AGAT_SUBSET               } from './modules/agat.nf'
@@ -450,13 +451,15 @@ log.info """
 
     TRANSDECODER_ORF(MIKADO_CONF.out.mk_ch)
 
+    ORF_CLASH(TRANSDECODER_ORF.out.orf_ch)
+
     DIAMOND(params.homology,
             MIKADO_CONF.out.mk_ch)
 
     THE_GRANDMASTER(MIKADO_CONF.out.yaml_ch,
                     MIKADO_CONF.out.mk_ch,
                     DIAMOND.out.dmnd_ch,
-                    TRANSDECODER_ORF.out.orf_ch,
+                    ORF_CLASH.out.orf_ch,
                     params.homology,
                     params.scoring,
                     mk_genome)

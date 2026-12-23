@@ -34,3 +34,4 @@ process AGAT_SUBSET {
             --output ${final_prefix}.entap_no_annotation.gff3
         """
 }
+

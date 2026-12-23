@@ -45,11 +45,11 @@ process TRANSDECODER_ORF {
         tuple path(mk_gtf), path(mk_fasta)
 
     output:
-        path("mikado_prepared.fasta.transdecoder.gff3"), emit: orf_ch
+        path("mikado_raw.fasta.transdecoder.gff3"), emit: orf_ch
 
     script:
         """
         TransDecoder.LongOrfs -t $mk_fasta
-        mv mikado_prepared.fasta.transdecoder_dir/longest_orfs.gff3 ./mikado_prepared.fasta.transdecoder.gff3
+        mv mikado_prepared.fasta.transdecoder_dir/longest_orfs.gff3 ./mikado_raw.fasta.transdecoder.gff3
         """
 }

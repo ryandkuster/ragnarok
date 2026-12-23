@@ -22,10 +22,10 @@ process EDTA {
 
         unset -f which
 
-        mkdir -p TMP
-        mkdir -p MPL
-        TMPDIR=TMP
-        MPLCONFIGDIR=MPL
+
+        mkdir -p TMP MPL
+        export TMPDIR="\$PWD/TMP"
+        export MPLCONFIGDIR="\$PWD/MPL"
 
         EDTA.pl \
             --genome $genome \

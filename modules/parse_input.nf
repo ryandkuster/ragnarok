@@ -186,3 +186,24 @@ process NOZIP_REF {
         fi
         """
 }
+
+process ORF_CLASH {
+    label 'pandas'
+    label 'short'
+
+    time 12.m
+    cpus 2
+    memory 10.GB
+
+    input:
+        path(gff)
+
+    output:
+        path("mikado_prepared.fasta.transdecoder.gff3"), emit: orf_ch
+
+    script:
+        """
+        orf_clash.py $gff mikado_prepared.fasta.transdecoder.gff3 > removed.txt
+        """
+}
+
